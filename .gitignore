@@ -1,0 +1,5 @@
+# Mac 시스템 파일
+.DS_Store
+
+# Windows 시스템 파일 (추후 협업을 대비)
+Thumbs.db

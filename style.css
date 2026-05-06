@@ -1,0 +1,353 @@
+/* 기본 스타일 및 중앙 정렬 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    margin: 0;
+    /* overflow: hidden; */
+    /* 제거됨 */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background 0.5s ease;
+}
+
+/* 테마 스타일 정의 */
+.theme-nightsky {
+    background-color: #2c3e50;
+}
+
+.theme-party {
+    background: linear-gradient(45deg, #ff00cc, #333399);
+}
+
+.theme-elegant {
+    background-color: #1a1a1a;
+}
+
+.theme-elegant h1 {
+    color: #E0C56E;
+}
+
+/* 제어판 스타일 */
+.control-panel {
+    background-color: #2c3e50;
+    border: 1px solid #fff;
+    border-radius: 15px;
+    padding: 20px;
+    width: 450px;
+}
+
+.control-panel h1 {
+    font-size: 2.2em;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+legend {
+    padding: 0 10px;
+}
+
+.control-group {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.control-panel label {
+    font-size: 1em;
+}
+
+.control-panel input,
+.control-panel select {
+    width: 250px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    background-color: #fff;
+    color: #333;
+}
+
+#draw-button,
+#reset-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+#draw-button {
+    color: #2c3e50;
+    background-color: #f1c40f;
+}
+
+#reset-button {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* --- 커스텀 체크박스 스타일 --- */
+.additive-mode label {
+    line-height: 1.4;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+#add-mode-checkbox {
+    display: none;
+}
+
+#add-mode-checkbox+label::before {
+    content: '';
+    position: absolute;
+    right: 105px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+#add-mode-checkbox:checked+label::before {
+    background-color: #f1c40f;
+    border-color: #f1c40f;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50% 50%;
+}
+
+/* 폭죽 전용 컨테이너 스타일 */
+#fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 발표 화면 스타일 */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: 5em;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    margin-top: 80px;
+}
+
+.result-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+/* ⭐ .winner-box 스타일 수정: 글자 크기, 중앙 정렬 추가 */
+.winner-box {
+    font-weight: bold;
+    margin: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    color: white;
+    transform: perspective(500px) rotateX(10deg);
+
+    /* 1. 글자 크기를 박스에 맞게 더 키움 (9em) */
+    font-size: 9em;
+
+    /* 2. Flexbox를 이용해 내부 텍스트(숫자)를 정중앙에 배치 */
+    display: flex;
+    justify-content: center;
+    /* 가로 중앙 */
+    align-items: center;
+    /* 세로 중앙 */
+
+    /* 3. 패딩 조정 (크기에 맞게 살짝 줄임) */
+    padding: 20px 40px;
+
+    /* 4. 텍스트 그림자 유지 */
+    text-shadow:
+        0px 3px 0px #b2a99f,
+        0px 14px 10px rgba(0, 0, 0, 0.15),
+        0px 24px 2px rgba(0, 0, 0, 0.1),
+        0px 34px 30px rgba(0, 0, 0, 0.1);
+}
+
+.winner-box.hot {
+    background-color: #e74c3c;
+}
+
+.winner-box.cool {
+    background-color: #3498db;
+}
+
+.winner-box.grand.hot {
+    border: 5px solid #FFD700;
+    box-shadow: 0 0 30px #FFD700;
+}
+
+.winner-box.grand.cool {
+    border: 5px solid #C0C0C0;
+    box-shadow: 0 0 30px #C0C0C0;
+}
+
+/* ⭐ 숫자 모양 스타일 수정: 크기 조정 및 Flexbox 유지 */
+.shape-circle {
+    border-radius: 50%;
+    /* 크기는 유지하되, 내부 정렬은 .winner-box 에서 상속받음 */
+    width: 350px;
+    /* 크기 약간 조절 */
+    height: 350px;
+    /* 크기 약간 조절 */
+    padding: 0;
+    /* 원형일 경우 패딩 제거 */
+}
+
+/* 등급별 애니메이션 효과 */
+.spotlight-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.8) 70%);
+    z-index: 5;
+    animation: fade-in 1s forwards;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes glow-hot {
+    from {
+        box-shadow: 0 0 30px #FFD700;
+    }
+
+    to {
+        box-shadow: 0 0 60px #fff, 0 0 40px #FFD700;
+    }
+}
+
+@keyframes glow-cool {
+    from {
+        box-shadow: 0 0 30px #C0C0C0;
+    }
+
+    to {
+        box-shadow: 0 0 60px #fff, 0 0 40px #C0C0C0;
+    }
+}
+
+/* [style.css] 전체 화면 버튼 스타일 */
+#fullscreen-button {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 1px solid white;
+    border-radius: 8px;
+    cursor: pointer;
+    /* ⭐ z-index를 가능한 최대로 높임 */
+    z-index: 9999;
+    /* 매우 높게 유지 */
+    pointer-events: auto;
+    /* 클릭 이벤트 받도록 유지 */
+}
+
+/* (콘페티 CSS 삭제됨) */
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* --- 로고 이미지 스타일 (⭐ display: none 기본값) --- */
+#logo-left,
+#logo-right {
+    position: fixed;
+    z-index: 1001;
+    /* 버튼보다 낮게 */
+    width: auto;
+    overflow: hidden;
+    height: auto;
+    pointer-events: none;
+    /* 클릭 통과 */
+    /* ⭐ 기본적으로 화면에서 완전히 숨김 */
+    display: none;
+}
+
+#logo-left {
+    /* ⭐ 왼쪽 로고 세로 위치 */
+    top: 20px;
+    left: 40px;
+}
+
+#logo-right {
+    /* ⭐ 오른쪽 로고 세로 위치 */
+    top: 100px;
+    /* 예시: 약간 다르게 설정 */
+    right: 40px;
+}
+
+/* 이미지 최대 높이를 개별 지정 */
+#logo-left img {
+    max-height: 250px;
+    /* 왼쪽 로고 크기 */
+    width: auto;
+    display: block;
+}
+
+#logo-right img {
+    max-height: 80px;
+    /* 오른쪽 로고 크기 */
+    width: auto;
+    display: block;
+}
+
+/* --- 스타일 끝 --- */

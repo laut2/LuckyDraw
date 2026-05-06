@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>럭키드로 - 제어판</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container control-panel">
+        <h1>럭키드로 제어판</h1>
+
+        <fieldset>
+            <legend>화면 설정</legend>
+            <div class="control-group">
+                <label for="display-title">화면 제목</label>
+                <input type="text" id="display-title" value="오늘의 행운의 주인공은?">
+            </div>
+            <div class="control-group">
+                <label for="display-theme">테마 선택</label>
+                <select id="display-theme">
+                    <option value="theme-nightsky">밤하늘 (기본)</option>
+                    <option value="theme-party">파티</option>
+                    <option value="theme-elegant">엘레강스 골드</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="number-shape">숫자 모양</label>
+                <select id="number-shape">
+                    <option value="shape-square">사각형</option>
+                    <option value="shape-circle">원형</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>추첨 실행</legend>
+            <div class="control-group">
+                <label for="prize-rank">상품 등급</label>
+                <select id="prize-rank">
+                    <option value="normal-hot">일반 상품 (Hot🔥)</option>
+                    <option value="normal-cool">일반 상품 (Cool❄️)</option>
+                    <option value="premium-hot">고급 상품 (Hot🔥)</option>
+                    <option value="premium-cool">고급 상품 (Cool❄️)</option>
+                    <option value="special-hot">특별상 (Hot🔥)</option>
+                    <option value="special-cool">특별상 (Cool❄️)</option>
+                    <option value="grand-hot">대상 (Hot🔥)</option>
+                    <option value="grand-cool">대상 (Cool❄️)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="ticket-number">당첨 번호 (쉼표 구분)</label>
+                <input type="text" id="ticket-number" placeholder="예: 24, 119, 300">
+            </div>
+            <div class="control-group additive-mode">
+                <input type="checkbox" id="add-mode-checkbox">
+                <label for="add-mode-checkbox">한 명씩 추가하기<br>(리셋 전까지 누적)</label>
+            </div>
+            <button id="draw-button">추첨!</button>
+            <button id="reset-button" class="red-button">화면 리셋</button>
+        </fieldset>
+    </div>
+    <script src="control.js"></script>
+</body>
+
+</html>
